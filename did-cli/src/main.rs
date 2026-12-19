@@ -58,7 +58,7 @@ impl CreateCmd {
 				.suggestion("try did:key or did:pkarr");
 		};
 		let client = did_cli::client::Client::builder().build();
-		let mut rand = rand::thread_rng();
+		let mut rand = rand::rng();
 		let priv_key = SigningKey::generate(&mut rand);
 		let did = client
 			.create(method, &priv_key)

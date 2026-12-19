@@ -149,13 +149,13 @@ impl SigningKey {
 	/// Generates a new random [`SigningKey`].
 	#[cfg(feature = "random")]
 	pub fn random() -> Self {
-		let mut csprng = rand_core::OsRng;
+		let mut csprng = rand_core::UnwrapErr(getrandom::SysRng);
 		Self(ed25519_dalek::SigningKey::generate(&mut csprng))
 	}
 
 	/// Generates a new random [`SigningKey`] from the given RNG.
 	#[cfg(feature = "random")]
-	pub fn random_from_rng<R: rand_core::CryptoRngCore + ?Sized>(rng: &mut R) -> Self {
+	pub fn random_from_rng<R: rand_core::CryptoRng + ?Sized>(rng: &mut R) -> Self {
 		Self(ed25519_dalek::SigningKey::generate(rng))
 	}
 
