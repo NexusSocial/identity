@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check-inputs:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       cargo-profile: ${{ steps.set-cargo-profile.outputs.CI_CARGO_PROFILE }}
       is-default-branch: ${{ steps.set-is-default-branch.outputs.CI_IS_DEFAULT_BRANCH }}

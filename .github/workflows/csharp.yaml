@@ -9,9 +9,9 @@ env:
 jobs:
   fmt:
     name: Check Formatting
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       - name: Install dotnet tools
         run: dotnet tool restore
@@ -22,10 +22,10 @@ jobs:
     name: Run Tests
     strategy:
       matrix:
-        runs-on: ["ubuntu-24.04", "windows-2025", "macos-15"]
+        runs-on: ["ubuntu-26.04", "windows-2025", "macos-26"]
     runs-on: ${{ matrix.runs-on }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       - name: Test
         run: dotnet test
@@ -34,10 +34,10 @@ jobs:
     name: Build Binaries
     strategy:
       matrix:
-        runs-on: ["ubuntu-24.04", "windows-2025", "macos-15"]
+        runs-on: ["ubuntu-26.04", "windows-2025", "macos-26"]
     runs-on: ${{ matrix.runs-on }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       - name: Build
         run: dotnet build
