@@ -18,5 +18,4 @@ uri = ["dep:fluent-uri"] # enables stricter parsing
 
 [dependencies]
 fluent-uri = { workspace = true, optional = true }
-serde = { workspace = true, optional = true }
 thiserror = { workspace = true, default-features = false }

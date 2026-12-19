@@ -167,7 +167,7 @@ mod test {
 		}
 
 		// Test multiple
-		for slice in [m1, m2, m3, m4, m5].chunks_exact(2) {
+		for slice in [m1, m2, m3, m4, m5].as_chunks::<2>().0 {
 			let a = slice[0].clone();
 			let b = slice[1].clone();
 

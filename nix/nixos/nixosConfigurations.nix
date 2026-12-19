@@ -13,11 +13,12 @@ let
     in
     inputs.nixpkgs.lib.nixosSystem
       rec {
-        inherit system;
         specialArgs = {
-          inherit inputs hostname username pkgs; modulesPath = "${inputs.nixpkgs}/nixos/modules";
+          inherit inputs hostname username; modulesPath = "${inputs.nixpkgs}/nixos/modules";
         };
         modules = [
+          inputs.nixpkgs.nixosModules.readOnlyPkgs
+          { nixpkgs.pkgs = pkgs; }
           # See https://github.com/nix-community/nixos-generators/blob/06ffce1a/README.md#using-as-a-nixos-module
           inputs.nixos-generators.nixosModules.all-formats
           {

@@ -24,7 +24,6 @@ derive_more = { workspace = true, features = ["display", "deref"] }
 did-common = { workspace = true, features = ["uri"] }
 did-key.workspace = true
 did-pkarr = { workspace = true, optional = true }
-dynosaur.workspace = true
 ed25519-dalek = { workspace = true, features = ["rand_core"] }
 eyre.workspace = true
 fluent-uri.workspace = true

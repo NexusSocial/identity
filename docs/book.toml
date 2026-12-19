@@ -1,7 +1,6 @@
 [book]
 authors = ["Ryan Butler"]
 language = "en"
-multilingual = false
 src = "src"
 title = "NexusSocial Decentralized Identity"
 

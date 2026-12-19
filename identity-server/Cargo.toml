@@ -26,13 +26,11 @@ http-body-util.workspace = true
 idna = "1.0.3"
 jose-jwk = { workspace = true, default-features = false }
 jsonwebtoken = { version = "9.3.0", default-features = false }
-rand.workspace = true
 reqwest = { workspace = true, features = ["rustls-tls"] }
 rustix = { version = "0.38.37", features = ["process"] }
 rustls-acme = { workspace = true, default-features = false, features = ["ring", "axum"] }
 serde.workspace = true
 serde_json.workspace = true
-sqlformat = "=0.2.6" # TODO: Remove once they fix breakage
 sqlx = { version = "0.8.6", features = ["runtime-tokio", "tls-rustls", "sqlite", "uuid", "migrate"] }
 thiserror.workspace = true
 tokio = { workspace = true, features = ["full"] }
