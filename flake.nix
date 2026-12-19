@@ -5,23 +5,23 @@
     flake-utils.url = "github:numtide/flake-utils";
 
     # Linux
-    nixos-25_05.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixos-26_11.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-generators = {
       url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixos-25_05";
+      inputs.nixpkgs.follows = "nixos-26_11";
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
-      inputs.nixpkgs.follows = "nixos-25_05";
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixos-26_11";
     };
 
     #Darwin
-    nixpkgs-25_05-darwin.url = "github:NixOS/nixpkgs/nixpkgs-25.05-darwin";
+    nixpkgs-26_11.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-    fenix = {
-      url = "github:nix-community/fenix";
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
@@ -35,12 +35,13 @@
   outputs = inputs-raw@{ flake-utils, ... }:
     let
       # All systems we may care about evaluating nixpkgs for
-      systems = with flake-utils.lib.system; [ x86_64-linux aarch64-linux aarch64-darwin x86_64-darwin ];
+      systems = with flake-utils.lib.system; [ x86_64-linux aarch64-linux aarch64-darwin ];
       perSystem = (system: rec {
         inputs = import ./nix/inputs.nix { inherit inputs-raw system; };
         pkgs = import inputs.nixpkgs {
           inherit system;
           overlays = [
+            inputs.rust-overlay.overlays.default
             ((import nix/overlays/nixpkgs-unstable.nix) { inherit inputs; })
           ];
           config = {
@@ -63,7 +64,7 @@
           inherit (s.${system}) pkgs inputs;
         in
         {
-          devShells = import ./nix/devShells.nix { inherit system pkgs inputs; };
+          devShells = import ./nix/devShells.nix { inherit pkgs; };
           packages = {
             deploy-rs = inputs.deploy-rs.packages.${system}.deploy-rs;
           };
