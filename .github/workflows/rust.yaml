@@ -12,19 +12,19 @@ env:
 jobs:
   fmt:
     name: Check Formatting
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
       - name: Check formatting
         run: cargo fmt --check --all
 
   lint:
     name: Lints
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
       - name: Cache cargo dependencies
-        uses: Swatinem/rust-cache@v2.8.0
+        uses: Swatinem/rust-cache@v2.9.3
 
       - name: Clippy lints
         run: cargo clippy --profile artifact-dev --all --all-features --all-targets --no-deps -- -D warnings
@@ -36,30 +36,30 @@ jobs:
     name: Run Tests
     strategy:
       matrix:
-        runs-on: ["ubuntu-24.04", "windows-2025", "macos-15"]
+        runs-on: ["ubuntu-26.04", "windows-2025", "macos-26"]
     runs-on: ${{ matrix.runs-on }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
       - name: Cache cargo dependencies
-        uses: Swatinem/rust-cache@v2.8.0
+        uses: Swatinem/rust-cache@v2.9.3
 
       - name: Test
         run: cargo test --profile artifact-dev --all --all-features --all-targets
 
   deny:
     name: Licensing and Advisories
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-    - uses: actions/checkout@v5
-    - uses: EmbarkStudios/cargo-deny-action@v2.0.11
+    - uses: actions/checkout@v7.0.1
+    - uses: EmbarkStudios/cargo-deny-action@v2.1.5
       name: Check licenses
       with:
         command: check licenses
-    - uses: EmbarkStudios/cargo-deny-action@v2.0.11
+    - uses: EmbarkStudios/cargo-deny-action@v2.1.5
       name: Check sources
       with:
         command: check sources
-    - uses: EmbarkStudios/cargo-deny-action@v2.0.11
+    - uses: EmbarkStudios/cargo-deny-action@v2.1.5
       name: Check advisories
       with:
         command: check advisories
@@ -78,27 +78,33 @@ jobs:
     strategy:
       matrix:
         runner-vars:
-          - runs-on: macos-15
+          - runs-on: macos-26
             host-triple: aarch64-apple-darwin
             artifact-name: rust-macos
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             host-triple: x86_64-unknown-linux-musl
             artifact-name: rust-linux
     runs-on: ${{ matrix.runner-vars.runs-on }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: mlugg/setup-zig@v2.0.1
-        with:
-          version: 0.13.0
-      - name: Cache cargo dependencies
-        uses: Swatinem/rust-cache@v2.8.0
-
-      - name: Install mingw while cargo-zigbuild is broken
+      - uses: actions/checkout@v7.0.1
+      - uses: mlugg/setup-zig@v2.2.1
         if: startsWith(matrix.runner-vars.runs-on, 'ubuntu')
-        # https://github.com/rust-cross/cargo-zigbuild/issues/343#issuecomment-2957759839
-        run: sudo apt-get install -y gcc-mingw-w64-x86-64
+        with:
+          version: 0.17.1 # Keep in sync with nixpkgs zig in nix/devShells.nix.
+      - name: Cache cargo dependencies
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Install MinGW cross compilation tools
+        if: startsWith(matrix.runner-vars.runs-on, 'ubuntu')
+        run: |
+          sudo apt-get install -y gcc-mingw-w64-x86-64
+          # Rust links synchronization, which Zig does not ship. Use MinGW's import libraries.
+          mingw_lib_dir="$(dirname "$(x86_64-w64-mingw32-gcc -print-file-name=libsynchronization.a)")"
+          echo "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS=-Lnative=${mingw_lib_dir}" >> "$GITHUB_ENV"
       - name: Install cargo-zigbuild
-        run: cargo install --locked cargo-zigbuild@0.19.3
+        if: startsWith(matrix.runner-vars.runs-on, 'ubuntu')
+        # Keep in sync with nixpkgs cargo-zigbuild in nix/devShells.nix.
+        run: cargo install --locked cargo-zigbuild@0.23.4
 
       - name: |
           Configure cross compilation targets for runner
@@ -120,7 +126,18 @@ jobs:
           echo "CI_CARGO_TARGETS=${CI_CARGO_TARGETS}" >> $GITHUB_ENV
           echo "CI_CARGO_TARGETS=${CI_CARGO_TARGETS}"
 
+      # Use Apple's linker for native macOS builds. Zig fails to handle rustc's
+      # exported-symbols-list arguments when linking the C API dylib.
+      - name: Cargo build (macOS)
+        if: matrix.runner-vars.host-triple == 'aarch64-apple-darwin'
+        run: |
+          cargo build \
+            ${CI_CARGO_TARGETS} \
+            --profile ${{ inputs.cargo-profile }} \
+            --all
+
       - name: Cargo zigbuild
+        if: startsWith(matrix.runner-vars.runs-on, 'ubuntu')
         run: |
           cargo zigbuild \
             ${CI_CARGO_TARGETS} \
@@ -169,7 +186,7 @@ jobs:
           popd
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ matrix.runner-vars.artifact-name }}
           if-no-files-found: error
@@ -179,11 +196,11 @@ jobs:
 
   merge:
     name: Merge Artifacts
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: build
     steps:
       - name: Merge Artifacts
-        uses: actions/upload-artifact/merge@v4
+        uses: actions/upload-artifact/merge@v7.0.2
         with:
           name: rust
           compression-level: 9

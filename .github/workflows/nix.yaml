@@ -10,11 +10,11 @@ on:
 jobs:
   fmt:
     name: Check Nix Formatting
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-    - uses: actions/checkout@v5
-    - uses: cachix/install-nix-action@v31
-    - uses: cachix/cachix-action@v16
+    - uses: actions/checkout@v7.0.1
+    - uses: cachix/install-nix-action@v32.1.1
+    - uses: cachix/cachix-action@v18.0.0
       with:
         name: nexus-ci
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -22,11 +22,11 @@ jobs:
 
   build:
     name: Build NixOS Machines
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-    - uses: actions/checkout@v5
-    - uses: cachix/install-nix-action@v31
-    - uses: cachix/cachix-action@v16
+    - uses: actions/checkout@v7.0.1
+    - uses: cachix/install-nix-action@v32.1.1
+    - uses: cachix/cachix-action@v18.0.0
       with:
         name: nexus-ci
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}

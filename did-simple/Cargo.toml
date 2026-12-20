@@ -14,7 +14,7 @@ ed25519 = [
 	"dep:curve25519-dalek",
 	"dep:ed25519-dalek",
 ]
-random = ["dep:rand_core", "ed25519-dalek?/rand_core"]
+random = ["dep:rand_core", "dep:getrandom", "ed25519-dalek?/rand_core"]
 
 # Only applications should enable this! If you use did-simple as a dependency,
 # don't enable this feature - let applications set it instead.
@@ -27,7 +27,8 @@ bytes = "1.6.0"
 thiserror.workspace = true
 ed25519-dalek = { workspace = true, optional = true, features = ["digest"] }
 curve25519-dalek = { workspace = true, optional = true }
-rand_core = { version = "0.6.4", optional = true, features = ["getrandom"] }
+rand_core = { version = "0.10.1", optional = true }
+getrandom = { version = "0.4.4", optional = true, features = ["sys_rng"] }
 
 [dev-dependencies]
 eyre = "0.6.12"

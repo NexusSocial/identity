@@ -48,9 +48,10 @@ General guidance:
 
 ## Cross compilation
 
-You will also need to install:
-* [cargo-zigbuild][cargo-zigbuild], with version `0.19.2` or later.
-* [zig][zig], with version `0.13.0` or later.
+The Nix dev shell includes the cross compilation tools. If you aren't using nix, install:
+
+* [cargo-zigbuild][cargo-zigbuild]
+* [zig][zig]
 
 The following targets are known to work:
 - `x86_64-unknown-linux-gnu`

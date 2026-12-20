@@ -31,7 +31,7 @@ rustix = { version = "0.38.37", features = ["process"] }
 rustls-acme = { workspace = true, default-features = false, features = ["ring", "axum"] }
 serde.workspace = true
 serde_json.workspace = true
-sqlx = { version = "0.8.6", features = ["runtime-tokio", "tls-rustls", "sqlite", "uuid", "migrate"] }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "tls-rustls", "sqlite", "uuid", "migrate"] }
 thiserror.workspace = true
 tokio = { workspace = true, features = ["full"] }
 toml.workspace = true

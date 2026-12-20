@@ -2,7 +2,7 @@ use std::{io::Write, path::PathBuf};
 
 use clap::Parser;
 use color_eyre::{Result, eyre::Context};
-use ed25519_dalek::{SigningKey, ed25519::signature::SignerMut};
+use ed25519_dalek::{Signer, SigningKey};
 use key_generator::Ascii;
 use owo_colors::OwoColorize;
 
@@ -71,7 +71,7 @@ impl NewCmd {
 			// .random()
 			.password(pass)
 			.build();
-		let mut signing_key: SigningKey =
+		let signing_key: SigningKey =
 			phrase.to_key(pass, 0).expect("password is correct").into();
 
 		if self.print_private_key {
