@@ -1140,6 +1140,7 @@ dependencies = [
  "bitflags",
  "bytemuck",
  "ed25519-dalek",
+ "eyre",
  "fluent-uri",
  "hex-literal",
  "pkarr",

@@ -88,6 +88,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: mlugg/setup-zig@v2.2.1
+        if: startsWith(matrix.runner-vars.runs-on, 'ubuntu')
         with:
           version: 0.17.1 # Keep in sync with nixpkgs zig in nix/devShells.nix.
       - name: Cache cargo dependencies
@@ -101,6 +102,7 @@ jobs:
           mingw_lib_dir="$(dirname "$(x86_64-w64-mingw32-gcc -print-file-name=libsynchronization.a)")"
           echo "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS=-Lnative=${mingw_lib_dir}" >> "$GITHUB_ENV"
       - name: Install cargo-zigbuild
+        if: startsWith(matrix.runner-vars.runs-on, 'ubuntu')
         # Keep in sync with nixpkgs cargo-zigbuild in nix/devShells.nix.
         run: cargo install --locked cargo-zigbuild@0.23.4
 
@@ -124,7 +126,18 @@ jobs:
           echo "CI_CARGO_TARGETS=${CI_CARGO_TARGETS}" >> $GITHUB_ENV
           echo "CI_CARGO_TARGETS=${CI_CARGO_TARGETS}"
 
+      # Use Apple's linker for native macOS builds. Zig fails to handle rustc's
+      # exported-symbols-list arguments when linking the C API dylib.
+      - name: Cargo build (macOS)
+        if: matrix.runner-vars.host-triple == 'aarch64-apple-darwin'
+        run: |
+          cargo build \
+            ${CI_CARGO_TARGETS} \
+            --profile ${{ inputs.cargo-profile }} \
+            --all
+
       - name: Cargo zigbuild
+        if: startsWith(matrix.runner-vars.runs-on, 'ubuntu')
         run: |
           cargo zigbuild \
             ${CI_CARGO_TARGETS} \

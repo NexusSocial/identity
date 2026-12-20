@@ -29,6 +29,7 @@ pkarr = { version = "5.0.3", default-features = false, features = ["signed_packe
 
 
 [dev-dependencies]
+eyre.workspace = true
 hex-literal.workspace = true
 
 [package.metadata.docs.rs]
