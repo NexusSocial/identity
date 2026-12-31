@@ -6,7 +6,7 @@ use bip39::{Language, Mnemonic};
 use slip21_ng::{MasterNode, Node};
 
 pub use crate::ascii::Ascii;
-use crate::generators::KeyGenerator;
+use crate::generators::{InitializedParams, KeyGenerator};
 
 mod ascii;
 pub mod generators;
@@ -76,13 +76,10 @@ impl RecoveryKit {
 		buf
 	}
 
-	pub fn account<'a>(&self, account_index: Ascii<'a>) -> Account<'a> {
-		let node = self.n.child([account_index.as_bytes()]);
+	pub fn account<'a>(&self, id: Ascii<'a>) -> Account<'a> {
+		let node = self.n.child([id.as_bytes()]);
 
-		Account {
-			node,
-			name: account_index,
-		}
+		Account { node, id }
 	}
 
 	pub fn as_display(&self) -> &(impl core::fmt::Display + core::fmt::Debug) {
@@ -103,12 +100,12 @@ impl FromStr for RecoveryKit {
 #[derive(Debug)]
 pub struct Account<'a> {
 	node: slip21_ng::Node,
-	name: Ascii<'a>,
+	id: Ascii<'a>,
 }
 
 impl<'a> Account<'a> {
-	pub fn name(&self) -> Ascii<'a> {
-		self.name
+	pub fn id(&self) -> Ascii<'a> {
+		self.id
 	}
 
 	pub fn secret_key<K: KeyGenerator>(
@@ -127,7 +124,7 @@ impl<'a> Account<'a> {
 			*p = usage.child([p_name]).key().0;
 		}
 
-		generator.make_key(params)
+		generator.make_key(InitializedParams(params))
 	}
 }
 
@@ -211,10 +208,10 @@ mod test {
 			assert_eq!(k.n.key().as_bytes(), &mnode[32..]);
 
 			// account0 matches expected value
-			let acct = k.account(a("bar"));
+			let acct = k.account(a("bob"));
 			{
-				assert_eq!(acct.name, "bar");
-				let expected_bar = hmac(&mnode[..32], b"\0bar");
+				assert_eq!(acct.id, "bob");
+				let expected_bar = hmac(&mnode[..32], b"\0bob");
 				assert_eq!(acct.node.serialize(), &expected_bar);
 				assert_eq!(acct.node.key().as_bytes(), &expected_bar[32..]);
 			}
