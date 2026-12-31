@@ -59,6 +59,7 @@ allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 # please don't make this list any longer qwq
 allow-git = [
 	"https://github.com/TheButlah/unsigned-varint",
+	"https://github.com/TheButlah/rust-bip39",
 	"https://github.com/conr2d/bs58-rs",
 	"https://github.com/pubky/pkarr",
 ]

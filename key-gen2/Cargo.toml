@@ -1,0 +1,46 @@
+[package]
+name = "key-gen2"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["ed25519-dalek", "ml-dsa"]
+zeroize = ["bip39/zeroize", "ed25519-dalek?/zeroize", "ml-dsa?/zeroize", "slip21-ng/zeroize"]
+ed25519-dalek = ["dep:ed25519-dalek"]
+ml-dsa = ["dep:ml-dsa"]
+
+[dependencies]
+ed25519-dalek = { workspace = true, optional = true, default-features = false }
+ml-dsa = { workspace = true, optional = true, default-features = false }
+rand_core.workspace = true
+slip21-ng.workspace = true
+thiserror.workspace = true
+
+
+[dependencies.bip39]
+default-features = false
+features = ["core-error"]
+# version = "3.0.0"
+git = "https://github.com/TheButlah/rust-bip39"
+branch = "thebutlah/core-error"
+
+[dev-dependencies]
+base32.workspace = true
+base64.workspace = true
+bs58 = { workspace = true, features = ["std"] }
+clap = { workspace = true, features = ["derive"] }
+color-eyre.workspace = true
+ed25519-dalek = { workspace = true, default-features = true }
+hex.workspace = true
+hex-literal.workspace = true
+owo-colors.workspace = true
+rand = "0.9.2"
+hmac = "0.13.0"
+sha2 = "0.11.3"
+
+[[example]]
+name = "simple"
+required-features = ["ed25519-dalek", "ml-dsa"]
