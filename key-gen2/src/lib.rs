@@ -6,7 +6,7 @@ use bip39::{Language, Mnemonic};
 use slip21_ng::{MasterNode, Node};
 
 pub use crate::ascii::Ascii;
-use crate::generators::KeyGenerator;
+use crate::generators::{InitializedParams, KeyGenerator};
 
 mod ascii;
 pub mod generators;
@@ -127,7 +127,7 @@ impl<'a> Account<'a> {
 			*p = usage.child([p_name]).key().0;
 		}
 
-		generator.make_key(params)
+		generator.make_key(InitializedParams(params))
 	}
 }
 

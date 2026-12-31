@@ -1,4 +1,4 @@
-use crate::{KeyGenerator, ascii::Ascii};
+use crate::{KeyGenerator, ascii::Ascii, generators::InitializedParams};
 
 #[derive(Debug, Copy, Clone, Default)]
 pub struct Ed25519Dalek;
@@ -15,8 +15,8 @@ impl KeyGenerator for Ed25519Dalek {
 		[[0; 32]; 1]
 	}
 
-	fn make_key(self, params: Self::Params) -> Self::SecretKey {
-		let [b] = params;
+	fn make_key(self, params: InitializedParams<Self::Params>) -> Self::SecretKey {
+		let [b] = params.into_inner();
 
 		ed25519_dalek::SigningKey::from_bytes(&b)
 	}

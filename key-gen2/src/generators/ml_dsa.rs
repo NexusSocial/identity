@@ -1,4 +1,4 @@
-use crate::{KeyGenerator, ascii::Ascii};
+use crate::{KeyGenerator, ascii::Ascii, generators::InitializedParams};
 
 pub type MlDsa44SigningKey = ml_dsa::SigningKey<ml_dsa::MlDsa44>;
 pub type MlDsa65SigningKey = ml_dsa::SigningKey<ml_dsa::MlDsa65>;
@@ -20,8 +20,11 @@ macro_rules! helper {
 				[[0; 32]; 1]
 			}
 
-			fn make_key(self, params: Self::Params) -> Self::SecretKey {
-				let [seed] = params;
+			fn make_key(
+				self,
+				params: InitializedParams<Self::Params>,
+			) -> Self::SecretKey {
+				let [seed] = params.into_inner();
 
 				<$signing>::from_seed(&ml_dsa::Seed::from(seed))
 			}
