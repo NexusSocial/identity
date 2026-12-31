@@ -22,7 +22,7 @@ impl Client {
 		Self(Arc::new(ClientInner {
 			key: DidKeyResolver,
 			pkarr: DidPkarrResolverBlocking::builder()
-				.client(did_pkarr::Client::builder().build().unwrap().as_blocking())
+				.client(did_pkarr::Client::builder().build().unwrap().into())
 				.resolve_most_recent(true)
 				.build(),
 		}))

@@ -102,7 +102,7 @@ impl NewCmd {
 		public_key
 			.verify_strict(EXAMPLE_MESSAGE.as_bytes(), &signature)
 			.expect("sanity: should always be valid");
-		let encoded_sig = encode(&signature.to_vec());
+		let encoded_sig = encode(&signature.to_bytes());
 		println!(
 			"{} for \"{}\": {encoded_sig}",
 			"signature".bold().green(),
