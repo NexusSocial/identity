@@ -14,8 +14,8 @@ publish = true
 
 [features]
 default = ["dht", "http"]
-dht = ["pkarr/dht"]
-http = ["pkarr/relays"]
+dht = ["dep:futures-lite", "pkarr/dht"]
+http = ["dep:futures-lite", "pkarr/relays"]
 
 [dependencies]
 base32.workspace = true
@@ -24,8 +24,9 @@ bitflags = { version = "2.9.1", default-features = false, features = ["bytemuck"
 bytemuck = { workspace = true, features = ["derive" ] }
 ed25519-dalek.workspace = true
 fluent-uri.workspace = true
+futures-lite = { version = "2", optional = true }
 thiserror.workspace = true
-pkarr = { version = "5.0.3", default-features = false, features = ["signed_packet"] }
+pkarr = { version = "9.0.0", default-features = false, features = ["signed_packet"] }
 
 
 [dev-dependencies]

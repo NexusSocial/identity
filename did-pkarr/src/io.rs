@@ -1,17 +1,30 @@
 use std::{future::Future, time::SystemTime};
 
-use pkarr::Timestamp;
-pub use pkarr::{Client, ClientBlocking};
+use futures_lite::future::block_on;
+pub use pkarr::Client;
+use pkarr::{ResolvePolicy, Timestamp, errors::ResolveError};
 
 use crate::{
 	DidPkarr, DidPkarrDocument,
 	doc::{ToPkarrErr, TryFromSignedPacketErr},
 };
 
+/// Blocking adapter for the asynchronous pkarr client.
+#[derive(Debug, Clone)]
+pub struct ClientBlocking(Client);
+
+impl From<Client> for ClientBlocking {
+	fn from(client: Client) -> Self {
+		Self(client)
+	}
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum ResolveErr {
 	#[error("could not resolve with PKARR")]
 	NotFound,
+	#[error("failed to resolve with pkarr client")]
+	IoErr(#[source] ResolveError),
 	#[error("failed to convert from pkarr into DID Document")]
 	Invalid(#[from] TryFromSignedPacketErr),
 }
@@ -24,7 +37,6 @@ pub enum PublishErr {
 	IoErr(#[from] pkarr::errors::PublishError),
 }
 
-#[cfg(any(feature = "dht", feature = "http"))]
 pub trait PkarrClientExt {
 	/// Like [`pkarr::Client::resolve`] but for DIDs.
 	fn resolve(
@@ -32,7 +44,7 @@ pub trait PkarrClientExt {
 		did: &DidPkarr,
 	) -> impl Future<Output = Result<DidPkarrDocument, ResolveErr>> + Send;
 
-	/// Like [`pkarr::Client::resolve_most_recent`] but for DIDs.
+	/// Query the network for the most recent DID document, bypassing the cache.
 	fn resolve_most_recent(
 		&self,
 		did: &DidPkarr,
@@ -47,12 +59,11 @@ pub trait PkarrClientExt {
 	) -> impl Future<Output = Result<(), PublishErr>> + Send;
 }
 
-#[cfg(any(feature = "dht", feature = "http"))]
 pub trait PkarrClientBlockingExt {
 	/// Like [`pkarr::Client::resolve`] but for DIDs.
 	fn resolve(&self, did: &DidPkarr) -> Result<DidPkarrDocument, ResolveErr>;
 
-	/// Like [`pkarr::Client::resolve_most_recent`] but for DIDs.
+	/// Query the network for the most recent DID document, bypassing the cache.
 	fn resolve_most_recent(
 		&self,
 		did: &DidPkarr,
@@ -67,29 +78,33 @@ pub trait PkarrClientBlockingExt {
 	) -> Result<(), PublishErr>;
 }
 
-#[cfg(any(feature = "dht", feature = "http"))]
-impl PkarrClientExt for pkarr::Client {
-	async fn resolve(&self, did: &DidPkarr) -> Result<DidPkarrDocument, ResolveErr> {
-		{
-			let public_key = pkarr::PublicKey::try_from(did.as_pubkey()).unwrap();
-			let Some(packet) = self.resolve(&public_key).await else {
-				return Err(ResolveErr::NotFound);
-			};
+async fn resolve_with_policy(
+	client: &Client,
+	did: &DidPkarr,
+	policy: ResolvePolicy,
+) -> Result<DidPkarrDocument, ResolveErr> {
+	let public_key = pkarr::PublicKey::try_from(did.as_pubkey()).unwrap();
+	let packet =
+		client
+			.resolve(&public_key, policy)
+			.await
+			.map_err(|err| match err {
+				ResolveError::NotFound => ResolveErr::NotFound,
+				other => ResolveErr::IoErr(other),
+			})?;
+	Ok(packet.try_into()?)
+}
 
-			DidPkarrDocument::try_from(packet).map_err(ResolveErr::from)
-		}
+impl PkarrClientExt for Client {
+	async fn resolve(&self, did: &DidPkarr) -> Result<DidPkarrDocument, ResolveErr> {
+		resolve_with_policy(self, did, ResolvePolicy::CacheFirst).await
 	}
 
 	async fn resolve_most_recent(
 		&self,
 		did: &DidPkarr,
 	) -> Result<DidPkarrDocument, ResolveErr> {
-		let public_key = pkarr::PublicKey::try_from(did.as_pubkey()).unwrap();
-		let Some(packet) = self.resolve_most_recent(&public_key).await else {
-			return Err(ResolveErr::NotFound);
-		};
-
-		DidPkarrDocument::try_from(packet).map_err(ResolveErr::from)
+		resolve_with_policy(self, did, ResolvePolicy::NetworkOnly).await
 	}
 
 	async fn publish(
@@ -105,35 +120,21 @@ impl PkarrClientExt for pkarr::Client {
 		};
 		let signed_packet = doc.to_pkarr_packet(signing_key, timestamp)?;
 
-		self.publish(&signed_packet, Some(timestamp))
-			.await
-			.map_err(PublishErr::from)
+		self.publish(&signed_packet).await?;
+		Ok(())
 	}
 }
 
-#[cfg(any(feature = "dht", feature = "http"))]
-impl PkarrClientBlockingExt for pkarr::ClientBlocking {
+impl PkarrClientBlockingExt for ClientBlocking {
 	fn resolve(&self, did: &DidPkarr) -> Result<DidPkarrDocument, ResolveErr> {
-		{
-			let public_key = pkarr::PublicKey::try_from(did.as_pubkey()).unwrap();
-			let Some(packet) = self.resolve(&public_key) else {
-				return Err(ResolveErr::NotFound);
-			};
-
-			DidPkarrDocument::try_from(packet).map_err(ResolveErr::from)
-		}
+		block_on(PkarrClientExt::resolve(&self.0, did))
 	}
 
 	fn resolve_most_recent(
 		&self,
 		did: &DidPkarr,
 	) -> Result<DidPkarrDocument, ResolveErr> {
-		let public_key = pkarr::PublicKey::try_from(did.as_pubkey()).unwrap();
-		let Some(packet) = self.resolve_most_recent(&public_key) else {
-			return Err(ResolveErr::NotFound);
-		};
-
-		DidPkarrDocument::try_from(packet).map_err(ResolveErr::from)
+		block_on(PkarrClientExt::resolve_most_recent(&self.0, did))
 	}
 
 	fn publish(
@@ -142,14 +143,11 @@ impl PkarrClientBlockingExt for pkarr::ClientBlocking {
 		timestamp: Option<Timestamp>,
 		signing_key: &ed25519_dalek::SigningKey,
 	) -> Result<(), PublishErr> {
-		let timestamp = if let Some(timestamp) = timestamp {
-			timestamp
-		} else {
-			SystemTime::now().into()
-		};
-		let signed_packet = doc.to_pkarr_packet(signing_key, timestamp)?;
-
-		self.publish(&signed_packet, Some(timestamp))
-			.map_err(PublishErr::from)
+		block_on(PkarrClientExt::publish(
+			&self.0,
+			doc,
+			timestamp,
+			signing_key,
+		))
 	}
 }
