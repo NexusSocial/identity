@@ -12,6 +12,7 @@ members = [
 	"key-gen2",
 	"key-generator",
 	"key-generator/c-api",
+	"recovery-kit-export",
 ]
 
 # These settings will apply to all members of the workspace that opt in to them
@@ -74,6 +75,7 @@ wiremock = "0.6.4"
 did-common.path = "did-common"
 did-key.path = "did-key"
 did-pkarr.path = "did-pkarr"
+key-gen2.path = "key-gen2"
 
 [workspace.dependencies.derive_more]
 version = "2.0.1"

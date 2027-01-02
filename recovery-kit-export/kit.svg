@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+	viewBox="-300 0 600 800"
+	preserveAspectRatio="xMidYMin meet"
+	width="100%"
+	dominant-baseline="alphabetic"
+	text-rendering="geometricPrecision"
+	class="font-sans text-base text-center">
+
+<style>
+	.fill-red-50  { fill: #fef2f2 }
+	.fill-red-100 { fill: #fee2e2 }
+	.fill-red-200 { fill: #fecaca }
+	.fill-red-300 { fill: #fca5a5 }
+	.fill-red-400 { fill: #f87171 }
+	.fill-red-500 { fill: #ef4444 }
+	.fill-red-600 { fill: #dc2626 }
+	.fill-red-700 { fill: #b91c1c }
+	.fill-red-800 { fill: #991b1b }
+	.fill-red-900 { fill: #7f1d1d }
+	.fill-red-950 { fill: #450a0a }
+
+	.stroke-red-50  { stroke: #fef2f2 }
+	.stroke-red-100 { stroke: #fee2e2 }
+	.stroke-red-200 { stroke: #fecaca }
+	.stroke-red-300 { stroke: #fca5a5 }
+	.stroke-red-400 { stroke: #f87171 }
+	.stroke-red-500 { stroke: #ef4444 }
+	.stroke-red-600 { stroke: #dc2626 }
+	.stroke-red-700 { stroke: #b91c1c }
+	.stroke-red-800 { stroke: #991b1b }
+	.stroke-red-900 { stroke: #7f1d1d }
+	.stroke-red-950 { stroke: #450a0a }
+
+	.fill-neutral-50  { fill: #fafafa }
+	.fill-neutral-100 { fill: #f5f5f5 }
+	.fill-neutral-200 { fill: #e5e5e5 }
+	.fill-neutral-300 { fill: #d4d4d4 }
+	.fill-neutral-400 { fill: #a3a3a3 }
+	.fill-neutral-500 { fill: #737373 }
+	.fill-neutral-600 { fill: #525252 }
+	.fill-neutral-700 { fill: #404040 }
+	.fill-neutral-800 { fill: #262626 }
+	.fill-neutral-900 { fill: #171717 }
+	.fill-neutral-950 { fill: #0a0a0a }
+
+	.stroke-neutral-50  { stroke: #fafafa }
+	.stroke-neutral-100 { stroke: #f5f5f5 }
+	.stroke-neutral-200 { stroke: #e5e5e5 }
+	.stroke-neutral-300 { stroke: #d4d4d4 }
+	.stroke-neutral-400 { stroke: #a3a3a3 }
+	.stroke-neutral-500 { stroke: #737373 }
+	.stroke-neutral-600 { stroke: #525252 }
+	.stroke-neutral-700 { stroke: #404040 }
+	.stroke-neutral-800 { stroke: #262626 }
+	.stroke-neutral-900 { stroke: #171717 }
+	.stroke-neutral-950 { stroke: #0a0a0a }
+
+	.font-normal   { font-weight: 400 }
+	.font-medium   { font-weight: 500 }
+	.font-semibold { font-weight: 600 }
+	.font-bold     { font-weight: 700 }
+
+	.font-sans { font-family: Helvetica, Arial, sans-serif }
+	.font-mono { font-family: Courier, "Courier New", monospace }
+
+	.text-xs   { font-size: 12px }
+	.text-sm   { font-size: 14px }
+	.text-base { font-size: 16px }
+	.text-lg   { font-size: 18px }
+	.text-xl   { font-size: 20px }
+	.text-2xl  { font-size: 24px }
+	.text-3xl  { font-size: 30px }
+	.text-4xl  { font-size: 36px }
+	.text-5xl  { font-size: 48px }
+	.text-6xl  { font-size: 60px }
+	.text-7xl  { font-size: 72px }
+	.text-8xl  { font-size: 96px }
+	.text-9xl  { font-size: 128px }
+
+	.text-left   { text-anchor: start }
+	.text-center { text-anchor: middle }
+	.text-right  { text-anchor: end }
+
+	<!-- Alternative to dominant-baseline="middle", works better for mixed weight -->
+	text {
+		transform: translateY(0.35em);
+	}
+</style>
+
+<desc>Basis Recovery Kit</desc>
+
+<!-- Title Box -->
+<g transform="translate(0, 50)">
+    <rect x="-40%" y="-4%" width="80%" height="8%" class="fill-red-800 stroke-red-700" ry="2%" />
+	<text class="fill-neutral-50 text-4xl"><tspan class="font-bold fill-">Basis</tspan> Recovery Kit</text>
+</g>
+
+<!-- Warning -->
+<g transform="translate(0, 110)">
+    <!-- <rect x="-40%" y="-4%" width="80%" height="8%" class="fill-red-600 stroke-red-700" ry="2%" /> -->
+	<text class="fill-neutral-950 text-left text-sm">
+		<tspan x="-235" dy="0">Store this kit somewhere secure and never share it. Anyone reading it can</tspan>
+		<tspan x="-235" dy="1.2em">steal your account. Also, dont lose it! You need it to recover your account.</tspan>
+	</text>
+</g>
+
+<!-- Secret box -->
+<g transform="translate(0, 150)">
+    <rect x="-40%" width="80%" height="70%" class="fill-red-100 stroke-red-700" ry="2%" />
+	<text y="15" class="fill-red-700 font-bold">Account Recovery Phrase (Secret)</text>
+
+	<!-- row 1 -->
+	<g transform="translate(0,60)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">1</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">13</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 2 -->
+	<g transform="translate(0,100)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">2</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">14</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 3 -->
+	<g transform="translate(0,140)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">3</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">15</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 4 -->
+	<g transform="translate(0,180)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">4</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">16</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 5 -->
+	<g transform="translate(0,220)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">5</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">17</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+
+	<!-- row 6 -->
+	<g transform="translate(0,260)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">6</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">18</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 7 -->
+	<g transform="translate(0,300)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">7</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">19</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 8 -->
+	<g transform="translate(0,340)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">8</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">20</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 9 -->
+	<g transform="translate(0,380)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">9</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">21</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 10 -->
+	<g transform="translate(0,420)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">10</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">22</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 11 -->
+	<g transform="translate(0,460)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">11</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">23</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+	<!-- row 12 -->
+	<g transform="translate(0,500)">
+		<g transform="translate(-200, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">12</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+		<g transform="translate(20, 0)">
+			<rect width="30%" y="-2%" height="4%" class="fill-neutral-50 stroke-red-700" ry="2%" />
+			<rect width="6%" y="-2%" height="4%" class="fill-red-800 stroke-neutral-900" ry="2%" />
+			<text x="3%" class="fill-neutral-50 text-base font-bold">24</text>
+			<text x="8%" class="fill-neutral-950 text-base text-left font-bold font-mono">deadbeef</text>
+		</g>
+	</g>
+
+</g>
+
+<!-- metadata -->
+<g transform="translate(0, 725)">
+	<text x="-235" y="0" class="fill-neutral-700 text-left text-xs">Generated on 01 January 2027. Recovery Kit Version 1.0.0</text>
+</g>
+
+</svg>
